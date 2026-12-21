@@ -1,0 +1,248 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+
+    --color-accent: #2563eb;
+    --color-accent-content: #1d4ed8;
+    --color-accent-foreground: #ffffff;
+}
+
+:root {
+    --kh-bg: #f8fafc;
+    --kh-surface: #ffffff;
+    --kh-surface-subtle: #f1f5f9;
+    --kh-border: #e2e8f0;
+    --kh-ink: #0b0f19;
+    --kh-ink-secondary: #334155;
+    --kh-ink-muted: #475569;
+    --kh-brand-blue: #4482ee;
+    --kh-accent: #2563eb;
+    --kh-accent-hover: #1d4ed8;
+}
+
+.dark {
+    --kh-bg: #090b10;
+    --kh-surface: #111622;
+    --kh-surface-subtle: #181f30;
+    --kh-border: #232c40;
+    --kh-ink: #f8fafc;
+    --kh-ink-secondary: #cbd5e1;
+    --kh-ink-muted: #94a3b8;
+    --kh-brand-blue: #4482ee;
+    --kh-accent: #3b82f6;
+    --kh-accent-hover: #2563eb;
+
+    --color-accent: #ffffff;
+    --color-accent-content: #ffffff;
+    --color-accent-foreground: #171717;
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--kh-border, currentColor);
+    }
+
+    html {
+        font-family: var(--font-sans);
+    }
+
+    body {
+        background-color: var(--kh-bg);
+        color: var(--kh-ink);
+        font-family: var(--font-sans);
+    }
+
+    /* R-39: Explicit pointer affordance on every enabled interactive control */
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    input[type='checkbox']:not(:disabled),
+    input[type='radio']:not(:disabled),
+    label[for],
+    [role='button']:not([aria-disabled='true']),
+    [role='tab']:not([aria-disabled='true']),
+    [role='switch']:not([aria-disabled='true']) {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    select:disabled,
+    input:disabled,
+    textarea:disabled,
+    [aria-disabled='true'] {
+        cursor: not-allowed;
+    }
+
+    /* R-32: High-contrast keyboard focus indicator */
+    :where(a, button, summary, input, select, textarea, [tabindex], [role='button']):focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+    }
+
+    .dark :where(a, button, summary, input, select, textarea, [tabindex], [role='button']):focus-visible {
+        outline-color: #60a5fa;
+    }
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+/* First-Visit Session Brand Reveal (MOTION 2) */
+@keyframes khIntroKostIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-14px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes khIntroHubIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.82) translateY(8px);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.03) translateY(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes khIntroTagIn {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.kh-intro-overlay {
+    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kh-intro-overlay.is-leaving {
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+}
+
+.kh-intro-kost {
+    animation: khIntroKostIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kh-intro-hub {
+    animation: khIntroHubIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.kh-intro-tag {
+    animation: khIntroTagIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+/* Scroll Reveal Choreography */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Leaflet Popups in Light & Dark Modes */
+.leaflet-popup-content-wrapper {
+    border-radius: 12px !important;
+    border: 1px solid var(--kh-border);
+    background-color: var(--kh-surface) !important;
+    color: var(--kh-ink) !important;
+    box-shadow: 0 12px 28px -6px rgba(11, 15, 25, 0.2) !important;
+    padding: 2px !important;
+}
+
+.leaflet-popup-tip {
+    background-color: var(--kh-surface) !important;
+}
+
+.dark .leaflet-control-zoom a {
+    background-color: #111622 !important;
+    color: #f8fafc !important;
+    border-color: #232c40 !important;
+}
+
+.dark .leaflet-control-zoom a:hover {
+    background-color: #181f30 !important;
+}
+
+.dark .leaflet-control-attribution {
+    background: rgba(17, 22, 34, 0.85) !important;
+    color: #cbd5e1 !important;
+}
+
+.dark .leaflet-control-attribution a {
+    color: #60a5fa !important;
+}
+
+/* R-39: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
